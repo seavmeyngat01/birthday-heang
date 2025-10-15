@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #e9d5ff 50%, #dbeafe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ec4899, #a855f7, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #4a1d5f;
+            font-weight: 300;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #ffffff, #fef3f9);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 48px rgba(236, 72, 153, 0.25);
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        /* Photo Section */
+        .photo-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain; /* Show full image (no crop) */
+            background: #fff;
+            border-radius: 16px;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fce7f3, #e9d5ff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #86198f;
+        }
+
+        .photo-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .photo-text {
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Cake Image */
+        .cake-container {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .cake-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .card:hover .cake-container img {
+            transform: scale(1.1);
+        }
+
+        .card-caption {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        /* Birthday Message */
+        .message-card {
+            background: linear-gradient(180deg, #ffffff, #fef3f9);
+            border-radius: 24px;
+            padding: 48px 32px;
+            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+            animation-delay: 0.6s;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+
+        .message-card:hover {
+            box-shadow: 0 12px 48px rgba(236, 72, 153, 0.25);
+        }
+
+        .message-title {
+            font-size: 2.5rem;
+            color: #ec4899;
+            margin-bottom: 32px;
+            font-weight: bold;
+        }
+
+        .message-content {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .message-highlight {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ec4899;
+            margin-top: 32px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .message-title {
+                font-size: 2rem;
+            }
+
+            .message-content {
+                font-size: 1.1rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Confetti -->
+    <div id="confetti-container"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Happy Birthday, My Best Friend! 🎉</h1>
+            <p class="subtitle">Wishing you a day filled with love, laughter, and endless happiness! 💕</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Photo Card -->
+            <div class="card">
+                <div class="photo-container" id="photoContainer">
+                    <!-- image element for preview -->
+                    <img id="photoImg" class="photo-img" alt="Uploaded photo preview" src="heang.jpeg">
+
+                    <!-- placeholder (only shows if no image) -->
+                    <div class="photo-placeholder" id="photoPlaceholder" role="button" tabindex="0" aria-label="Upload a photo">
+                        <div class="photo-icon">📸</div>
+                        <p class="photo-text">Your beautiful smile belongs right here! 💖</p>
+                    </div>
+
+                    <!-- hidden file input -->
+                    <input type="file" id="photoInput" accept="image/*" style="display:none">
+                </div>
+
+                <p class="card-caption">A special day for my favorite person ✨</p>
+            </div>
+
+            <!-- Cake Card -->
+            <div class="card">
+                <div class="cake-container">
+                    <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=800&q=80" 
+                         alt="Beautiful birthday cake with candles">
+                </div>
+                <p class="card-caption">Make your sweetest wish come true! 🕯️🎂
+                        Today is the day the world celebrates you — your laughter, your light, and every little thing that makes you special. As you close your eyes and blow out your candles, may your heart be filled with happiness and your dreams bloom brighter than ever. ✨
+                        Let this new year of your life bring endless smiles, warm hugs, unforgettable memories, and moments that make your soul glow. 💖
+                        You deserve every bit of love and magic the universe has to offer. So go ahead, wish big — because today, the stars are listening, and they can’t wait to make your dream come true! 🌟🎉🎂</p>
+            </div>
+        </div>
+
+        <!-- Birthday Message -->
+        <div class="message-card">
+            <h2 class="message-title">My Special Wish to My Best Friend 💖</h2>
+            <p class="message-content">
+                Happy Birthday to my dearest friend! 🎂✨  
+                You are not just my friend — you’re like family to me.  
+                Every moment with you brings joy, laughter, and comfort. 💫
+            </p>
+            <p class="message-content">
+                I wish you endless happiness, good health, and success in everything you do.  
+                May your dreams shine as bright as your smile and may every wish you make today come true. 🌈💐
+            </p>
+            <p class="message-content">
+                Thank you for always being there — for your kindness, your strength,  
+                and for being the amazing person that you are. 💕
+            </p>
+            <p class="message-highlight">
+                My best friend, you deserve all the love in the world.  
+                May your birthday be as beautiful and special as your heart! 🎉💝
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Generate animated confetti
+        const confettiContainer = document.getElementById('confetti-container');
+        const colors = ['#ec4899', '#a855f7', '#3b82f6', '#fbbf24', '#f43f5e'];
+        
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 5 + 's';
+            confetti.style.animationDuration = (5 + Math.random() * 10) + 's';
+            confettiContainer.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
